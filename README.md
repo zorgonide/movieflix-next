@@ -16,6 +16,16 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+Application API requests use the current site's origin, including in production.
+`NEXT_PUBLIC_BASE_URL` is not used; `NEXT_PUBLIC_TMDB_BASE_URL` is used
+separately for TMDB.
+
+Run the API helper regression test with Node.js 22.6 or newer:
+
+```bash
+node --experimental-strip-types --test tests/api.test.mjs
+```
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
