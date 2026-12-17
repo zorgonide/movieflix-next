@@ -1,14 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // utility functions for various common tasks
 
-import { FetchArgs } from "./types";
+import type { FetchArgs } from "./types";
 
 const baseUrl = (tmdb?: boolean) =>
-  tmdb
-    ? process.env.NEXT_PUBLIC_TMDB_BASE_URL
-    : process.env.NODE_ENV === "production"
-    ? process.env.NEXT_PUBLIC_BASE_URL || ""
-    : "";
+  tmdb ? process.env.NEXT_PUBLIC_TMDB_BASE_URL : "";
 const cache = new Map<string, any>();
 
 async function handleFetch(
